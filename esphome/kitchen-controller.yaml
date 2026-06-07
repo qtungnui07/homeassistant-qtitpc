@@ -1,0 +1,43 @@
+esphome:
+  name: kitchen-controller
+  friendly_name: kitchen-controller
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+    version: latest
+    advanced:
+      compiler_optimization: PERF
+      minimum_chip_revision: 3.0
+      sram1_as_iram: true
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+psram:
+  mode: quad
+  speed: 120MHz
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  use_psram: true
+
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 100ms
+    window: 100ms
+
+binary_sensor:
+  - platform: ble_presence
+    ibeacon_uuid: 51262c19-f4c9-40c2-836f-9a5f3ab73009
+    name: Phone
+    timeout: 15s
