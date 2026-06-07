@@ -1,0 +1,39 @@
+esphome:
+  name: esp8266-wol
+  friendly_name: esp8266-wol
+
+esp8266:
+  board: esp01_1m
+
+# Bật tính năng ghi log qua cổng Serial
+logger:
+
+# Kết nối với Home Assistant API
+api:
+  encryption:
+    key: !secret api_key
+
+# Cập nhật chương trình từ xa qua WiFi (OTA)
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+# Cấu hình kết nối WiFi
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  min_auth_mode: WPA2
+
+  # Điểm phát sóng dự phòng nếu ESP8266 không kết nối được WiFi chính
+  ap:
+    ssid: "Esp8266-Wol Fallback Hotspot"
+    password: !secret ota_password  # Hoặc bạn có thể đổi thành một secret khác tùy ý
+
+captive_portal:
+
+# Nút nhấn gửi gói tin Magic Packet để bật máy tính
+button:
+  - platform: wake_on_lan
+    name: "Turn On My PC"
+    target_mac_address: "D8:5E:D3:4A:CD:AA"
+    icon: "mdi:monitor"
